@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+</head>
+<body>
+    <h1>Todo List</h1>
+
+    <form method="post" action="/task">
+        <input type="text" placeholder="Nouvelle tache" name="task" autofocus required/>
+        <button type="submit" >Ajouter</button>
+    </form>
+
+    <h3>Taches</h3>
+    <ul>
+        <% tasks.forEach((task, idx) => { %>
+            <% if (task.done) { %>
+                <li>
+                    <strong><%= idx %></strong>
+                     <s> <%= task.title %> </s>
+                      | <a href="/task/<%= idx %>/delete">Supprimer</a>
+                
+            <% } else { %>
+            
+                    <strong><%= idx %></strong>
+                    <%= task.title %> 
+                    | <a href="/task/<%= idx %>/done">Terminé</a>
+                
+            <% } %>
+            </li>
+        <% }) %>
+    </ul>
+</body>
+</html>

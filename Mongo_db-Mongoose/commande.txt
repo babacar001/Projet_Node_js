@@ -1,0 +1,11 @@
+mongosh
+show dbs;
+show collections;
+use demo;
+db.articles.insertOne({ title: "Actualites de la semaine", content: "..." });
+db.articles.find();
+db.articles.updateMany({content: "..."}, {$set: { content: "Pas de contenu"} });
+db.articles.deleteOne({ _id: ObjectId('691b0cb6ab2802d07063b112')});
+
+
+
